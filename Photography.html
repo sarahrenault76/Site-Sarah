@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photography — Sarah Renault</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+/* Galerie Photography : reprend l'identité visuelle du site */
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 55px 30px;
+  align-items: start;
+}
+
+.photo {
+  margin: 0;
+}
+
+.photo:nth-child(even) {
+  margin-top: 65px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  background: var(--paper-deep);
+  transition: opacity 0.25s;
+}
+
+.photo img:hover {
+  opacity: 0.85;
+}
+
+.photo .placeholder {
+  width: 100%;
+  min-height: 260px;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 25px;
+}
+
+.caption {
+  padding-top: 12px;
+  font: 10px var(--mono);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Fenêtre d'agrandissement des photos */
+
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.93);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  z-index: 100;
+  cursor: zoom-out;
+}
+
+#lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+#close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 35px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .photo-gallery {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .photo:nth-child(even) {
+    margin-top: 0;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+ <header class="site-header">
+  <a class="wordmark" href="index.html">ᔕαɾαԋ <span>Rҽɳαυʅƚ</span><i></i></a>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="films.html">Films</a>
+    <a href="Photography.html" class="active">Photography</a>
+    <a href="dessins.html">Sketchbook</a>
+    <a href="contact.html">About / Contact</a>
+  </nav>
+</header>
+
+  <main class="page-main">
+  <section class="page-intro">
+     <p class="eyebrow">~ Ｓⲉ𝓁𝜀𝑐𝜏ᵢₒ𝜂 ₒᶠ Ꝓ𝒽ₒₜ𝑜ᴳ૨𝑎ₚꮒ𝚜</p>
+
+    <p class="lead photo-intro">
+  <span>A collection of photographs</span>
+  <span>exploring light, landscapes,</span>
+  <span>textures and moments from everyday life.</span>
+</p>
+  </section>
+
+   
+<section class="photo-carousel">
+
+  <div class="photo-carousel-main">
+    <button class="photo-arrow photo-prev" aria-label="Previous photo">
+      &#8592;
+    </button>
+
+    <img
+      class="photo-main-image"
+      src="assets/images/photographie/argentique/F1200019.JPG"
+      alt="Photography 1"
+    >
+
+    <button class="photo-arrow photo-next" aria-label="Next photo">
+      &#8594;
+    </button>
+  </div>
+
+  <div class="photo-thumbnails">
+    <button class="photo-thumbnail active" data-index="0">
+      <img src="assets/images/photographie/argentique/scan0009.JPG" alt="Photo 1">
+    </button>
+
+    <button class="photo-thumbnail" data-index="1">
+      <img src="assets/images/photographie/argentique/F1200019.jpg" alt="Photo 2">
+    </button>
+
+    <button class="photo-thumbnail" data-index="2">
+      <img src="assets/images/photographie/argentique/0022_15ACopie.jpg" alt="Photo 3">
+    </button>
+
+    <button class="photo-thumbnail" data-index="3">
+      <img src="assets/images/photographie/argentique/0027_10A.jpg" alt="Photo 4">
+    </button>
+
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/0015_22A.JPG" alt="Photo 5">
+    </button>
+    
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/30.jpg" alt="Photo 6">
+    </button>
+
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/scan0031copie.JPG" alt="Photo 7">
+    </button>
+
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/scan0032.JPG" alt="Photo 8">
+    </button>
+
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/scan0021.JPG" alt="Photo 9">
+    </button>
+
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/15Copie.jpg" alt="Photo 10">
+    </button>
+
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/F1200010.JPG" alt="Photo 11">
+    </button>
+
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/0037_2.JPG" alt="Photo 12">
+    </button>
+
+    <button class="photo-thumbnail" data-index="4">
+      <img src="assets/images/photographie/argentique/scan0027.JPG" alt="Photo 15">
+    </button>
+  </div>
+
+  <p class="photo-counter">1 / 13</p>
+
+</section>
+
+  </main>
+
+  <footer class="site-footer"> ... </footer>
+
+  <div id="lightbox">
+    <button id="close" aria-label="Close">&times;</button>
+    <img src="" alt="Enlarged photograph">
+  </div>
+
+ 
+<script>
+  /* --- PHOTOGRAPHY CAROUSEL --- */
+
+  document.querySelectorAll('.photo-carousel').forEach(carousel => {
+
+    const mainImage = carousel.querySelector('.photo-main-image');
+    const thumbnails = carousel.querySelectorAll('.photo-thumbnail');
+    const previous = carousel.querySelector('.photo-prev');
+    const next = carousel.querySelector('.photo-next');
+    const counter = carousel.querySelector('.photo-counter');
+
+    let currentIndex = 0;
+
+    function showPhoto(index) {
+      currentIndex = (index + thumbnails.length) % thumbnails.length;
+
+      const selectedThumbnail = thumbnails[currentIndex];
+      const thumbnailImage = selectedThumbnail.querySelector('img');
+
+      mainImage.src = thumbnailImage.src;
+      mainImage.alt = thumbnailImage.alt;
+
+      thumbnails.forEach(thumbnail => {
+        thumbnail.classList.remove('active');
+      });
+
+      selectedThumbnail.classList.add('active');
+
+      counter.textContent = `${currentIndex + 1} / ${thumbnails.length}`;
+    }
+
+    previous.addEventListener('click', () => {
+      showPhoto(currentIndex - 1);
+    });
+
+    next.addEventListener('click', () => {
+      showPhoto(currentIndex + 1);
+    });
+
+    thumbnails.forEach((thumbnail, index) => {
+      thumbnail.addEventListener('click', () => {
+        showPhoto(index);
+      });
+    });
+
+  });
+</script>
+
+<footer class="site-footer"><a class="wordmark" href="index.html">ᔕαɾαԋ <span> Rҽɳαυʅƚ</span><i></i></a><span>Portfolio <span data-year></span></span><a href="mailto:votre.email@exemple.com">Me contacter ↗</a></footer>
+</body>
+</html>
